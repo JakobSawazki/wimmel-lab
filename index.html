@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#071015">
+    <meta
+      name="description"
+      content="Wimmel Lab von Sawazki Electronics: ein Wimmelbild-Suchspiel mit Inventar, Rätseln und 3D-Schatzkiste."
+    >
+    <title>Wimmel Lab | Games Lab</title>
+    <link rel="icon" href="./assets/wimmel-lab-logo.png" type="image/png">
+    <link rel="stylesheet" href="./styles.css?v=1">
+  </head>
+  <body>
+    <canvas id="relicCanvas" class="relic-canvas" aria-hidden="true"></canvas>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-stack">
+          <a class="lab-brand" href="https://jakobsawazki.github.io/games-lab/" aria-label="Zur Games-Lab-Startseite">
+            <img src="https://jakobsawazki.github.io/games-lab/assets/games-lab-logo.png" alt="" aria-hidden="true">
+            <span>
+              <strong>Games Lab</strong>
+              <small>Designed by Sawazki Electronics</small>
+            </span>
+          </a>
+          <div class="game-brand" aria-label="Wimmel Lab">
+            <img src="./assets/wimmel-lab-logo.png" alt="" aria-hidden="true">
+            <span>
+              <strong>Wimmel Lab</strong>
+              <small>Such-Rätsel-Game</small>
+            </span>
+          </div>
+        </div>
+        <nav class="topnav" aria-label="Spielnavigation">
+          <a href="https://jakobsawazki.github.io/games-lab/">Startseite</a>
+          <a href="https://jakobsawazki.github.io/games-lab/#games">Game Shelf</a>
+        </nav>
+      </header>
+
+      <main class="game-layout">
+        <section class="game-stage" aria-labelledby="gameTitle">
+          <div class="stage-heading">
+            <p class="eyebrow">Wimmelbild-Rätsel</p>
+            <h1 id="gameTitle">Wimmel Lab</h1>
+            <p>
+              Finde die versteckten Relikte, kombiniere sie richtig und öffne das Labor-Geheimnis.
+            </p>
+          </div>
+
+          <div class="scene-shell">
+            <div class="scene-toolbar" aria-label="Spielstatus">
+              <span id="progressPill">0/5 gefunden</span>
+              <button id="hintButton" type="button">Hinweis</button>
+              <button id="resetButton" type="button">Neu starten</button>
+            </div>
+            <div id="sceneWrap" class="scene-wrap">
+              <img
+                id="sceneImage"
+                src="./assets/wimmel-lab-scene.png"
+                alt="Wimmelbild eines neonblauen Abenteuer-Labors mit Schatzkiste, Büchern, Maschinen und versteckten Gegenständen"
+              >
+            </div>
+          </div>
+        </section>
+
+        <aside class="control-panel" aria-label="Inventar und Rätsel">
+          <section class="panel-section">
+            <p class="section-label">Inventar</p>
+            <div id="inventory" class="inventory-grid"></div>
+          </section>
+
+          <section class="panel-section">
+            <p class="section-label">Spurplan</p>
+            <ol id="taskList" class="task-list">
+              <li data-task="find-key">Schlüssel finden</li>
+              <li data-task="open-chest">Schatzkiste öffnen</li>
+              <li data-task="repair-relic">Reliktmaschine reparieren</li>
+              <li data-task="solve-code">Kartencode lösen</li>
+              <li data-task="activate-chest">3D-Schatz aktivieren</li>
+            </ol>
+          </section>
+
+          <section class="panel-section">
+            <p class="section-label">Rätselterminal</p>
+            <p id="riddleText" class="riddle-text">Die Karte fehlt noch. Ohne sie bleibt der Code nur ein Flimmern.</p>
+            <div class="code-row">
+              <input id="codeInput" type="text" inputmode="numeric" maxlength="3" aria-label="Kartencode" placeholder="000" disabled>
+              <button id="codeButton" type="button" disabled>Prüfen</button>
+            </div>
+          </section>
+
+          <section class="panel-section">
+            <p class="section-label">Fundnotizen</p>
+            <p id="logText" class="log-text" role="status" aria-live="polite">
+              Das Labor wartet. Die Schatzkiste ist verschlossen.
+            </p>
+          </section>
+
+          <button id="activateButton" class="final-button" type="button" disabled>Relikt aktivieren</button>
+        </aside>
+      </main>
+    </div>
+
+    <div id="finishOverlay" class="finish-overlay" hidden>
+      <div class="finish-panel" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+        <p class="eyebrow">Fall gelöst</p>
+        <h2 id="finishTitle">Das Relikt ist offen</h2>
+        <p>Die Schatzkiste reagiert, das Labor leuchtet auf und Wimmel Lab ist bestanden.</p>
+        <a href="https://jakobsawazki.github.io/games-lab/#games">Zurück zum Game Shelf</a>
+      </div>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.165.0/build/three.module.js"
+        }
+      }
+    </script>
+    <script type="module" src="./game.js?v=1"></script>
+  </body>
+</html>
